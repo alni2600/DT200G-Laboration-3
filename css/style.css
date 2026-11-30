@@ -1,0 +1,90 @@
+/* ==================
+  GENERELLT FÖR HELA SIDAN
+===================== */
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+:root {
+    --bg-color: #f0f5ef;
+    --accent-color-1: #d2d2c8;
+    --accent-color-2: #E0E2D7;
+    --accent-color-3: #eff1e6;
+    --accent-color-dark: #c7c6c6;
+}
+
+body {
+    color: black;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: var(--bg-color);
+} 
+
+/* ==================
+  STORA GRUPPERINGAR
+===================== */
+
+main {
+    display: flex;
+    flex-direction: column;
+    /* gör att det är som "dras ut" för att fylla skärmen */
+    flex: 1;
+    background-color: var(--bg-color);
+}
+
+footer {
+    display: flex;
+    background-color: var(--accent-color-1);
+    font-weight: 600;
+    min-height: 100px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-size: 2em;
+    padding: 0 20px 0em 20px;
+}
+
+p {
+    padding: 0.3em 20px;
+}
+
+/* gör att bilderna aldrig blir större än parent-elementet och "block" att det inte blir "extra" space på sidorna/under */
+img {
+    display: block;
+    width: 95%;
+    margin: auto;
+}
+
+
+/* ==================
+  KLASSER OCH ID
+===================== */
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* gör att hela skärmen täcks på höjden */
+}
+
+/* Bakgrundsvideon */
+#background-video{
+    position: fixed;
+    right: 0;
+    top: 0;
+    min-width: 100%;
+    z-index: 1;
+}
+
+/* ==================
+  EGENSKAPER & STYLE
+===================== */
+
+/* Gör att innehållet som har den här klassen placeras över videobakgrunden */
+.content-over-video {
+    z-index: 10;
+}
