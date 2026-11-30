@@ -9,9 +9,8 @@
 
 :root {
     --bg-color: #f0f5ef;
-    --accent-color-1: #d2d2c8;
-    --accent-color-2: #E0E2D7;
-    --accent-color-3: #eff1e6;
+    --color-sky: #c5d6eb;
+    --color-yellow: #ffe9af;
     --accent-color-dark: #c7c6c6;
 }
 
@@ -20,7 +19,10 @@ body {
     font-family: 'DM Sans', sans-serif;
     font-size: 1rem;
     line-height: 1.5;
-    background-color: var(--bg-color);
+    background-color: var(--color-sky);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 } 
 
 /* ==================
@@ -32,16 +34,13 @@ main {
     flex-direction: column;
     /* gör att det är som "dras ut" för att fylla skärmen */
     flex: 1;
-    background-color: var(--bg-color);
+    background-color: var(--color-sky);
 }
 
 footer {
-    display: flex;
-    background-color: var(--accent-color-1);
+    background-color: var(--color-sky);
     font-weight: 600;
-    min-height: 100px;
-    justify-content: space-evenly;
-    align-items: center;
+    min-height: 70px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -60,31 +59,117 @@ img {
     margin: auto;
 }
 
+iframe {
+    border: none;
+}
+
 
 /* ==================
   KLASSER OCH ID
 ===================== */
 
-.page-container {
+.page-container-start {
     display: flex;
     flex-direction: column;
-    min-height: 100vh; /* gör att hela skärmen täcks på höjden */
+    /* gör även div-en till att fylla ut containern */
+    flex: 1;
+    position: absolute;
+    top: 10%;
+    left: 10%;
+}
+
+.page-container-video {
+    display: flex;
+    flex-direction: column;
+    /* gör även div-en till att fylla ut containern */
+    flex: 1;
 }
 
 /* Bakgrundsvideon */
 #background-video{
     position: fixed;
-    right: 0;
+    left: 0;
     top: 0;
+    z-index: 0;
+
     min-width: 100%;
-    z-index: 1;
+    max-width: 100%;
+
+    object-fit: cover;
+    object-position: bottom;
 }
 
+
+/* Gör att innehållet som har den här klassen placeras över videobakgrunden */
+.over-video {
+    position: relative;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    font-size: 2rem;
+}
+
+.over-video a {
+    color: black;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+header a {
+    font-size: 1.5rem;
+    color: black;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.button {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    font-size: 1.8rem;
+    margin-left: 20px;
+}
 /* ==================
   EGENSKAPER & STYLE
 ===================== */
 
-/* Gör att innehållet som har den här klassen placeras över videobakgrunden */
-.content-over-video {
-    z-index: 10;
+/* Jag har sett att många webbplatser har klasser för styling, så jag provar det lite :)  */
+
+.position-justify {
+    display: flex;
+    justify-content: center;
+}
+
+.position-align {
+    display: flex;
+    align-items: center;
+}
+
+.position-right{
+    display: flex;
+    justify-content: right;
+}
+
+.position-left{
+    display: flex;
+    justify-content: left;
+}
+
+.margin-right-1 {
+    margin-right: 1rem;
+}
+
+.p1 {
+    padding: 1rem;
+}
+
+
+/* MEDIA-QUERY för större text på stor skärm, liten rubrik för liten skärm */
+@media (min-width: 928px) {
+    .over-video {
+        font-size: 5rem;
+    }
+    .over-video a {
+        font-size: 3rem;
+    }
 }

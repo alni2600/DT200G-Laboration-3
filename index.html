@@ -13,25 +13,29 @@
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 </head>
 <body>
+
+
     <main>
-        <div class="page-container">
+        <div class="page-container-start">
             <!-- Bakgrundsvideon -->
-            <video autoplay loop id="background-video">
+            <video autoplay loop muted poster="images/bg-poster.jpg" id="background-video">
                 <source src="images/bakgrundsvideo-720.mp4" type="video/mp4">
             </video>
 
             <!-- texten ovanpå bakgrundsvideon -->
             <div class="over-video">
-                <h1>Skridskoåkning på Anjan</h1>
-                <button id="to-video-button">
-                    <a href="images/bakgrundsvideo-720.mp4">Till videon</a>
-                </button>
+                <h1 class="over-video">Skridskoåkning på Anjan</h1>
+                
+                <a href="video-page.html" class="button p1">Till videon</a>
+                
             </div>
 
          </div>   
     </main>
 
-    <footer>
+
+
+    <footer class="position-justify position-align">
         <p>DT200G, Laboration 3.1 och 3.2, Alexandra Nilsson</p>
     </footer>
 </body>
