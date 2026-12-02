@@ -175,7 +175,7 @@ header a {
 
 
 /* MEDIA-QUERY för större text på stor skärm, liten rubrik för liten skärm */
-@media (min-width: 928px) {
+@media (min-width: 1026px) {
     .over-video {
         font-size: 5rem;
     }
