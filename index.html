@@ -11,26 +11,63 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
 
 
     <main>
+
         <div class="page-container-start">
             <!-- Bakgrundsvideon -->
             <video autoplay loop muted poster="images/bg-poster.jpg" id="background-video">
-                <source src="images/bakgrundsvideo-720.mp4" type="video/mp4">
+                    <source src="images/bakgrundsvideo-720.mp4" type="video/mp4">
             </video>
 
             <!-- texten ovanpå bakgrundsvideon -->
             <div class="over-video">
-                <h1 class="over-video">Skridskoåkning på Anjan</h1>
+                <h1>Skridskoåkning på Anjan</h1>
                 
                 <a href="video-page.html" class="button p1">Till videon</a>
                 
+                <img src="images/arrow-down-circle.png" alt="Scrolla nedåt" id="scroll-arrow">
             </div>
-
          </div>   
+
+         <div class="scroll-content">
+            <h2>Vision</h2>
+            <p>Detta såg jag framför mig:</p>
+            <ul>
+                <li>Ha videon som bakgrund över hela viewporten</li>
+                <li>Ha text över videon</li>
+                <li>Ha metod-avsnittet helt nedanför videon</li>
+                <li>Ha footern synas hela tiden och följa med när besökaren scrollar ned på sidan</li>
+                <li>Ha en pil som visar användaren att det finns mer innehåll på sidan, under videon. Denna pil skulle försvinna när användaren började scrolla.</li>
+            </ul>
+            <br>
+            <p>Detta tyckte jag dock var lite klurigt att få till. Att bara få videon på plats och texten över det var inga problem, men att sedan metod-avsnittet skulle hamna under allting var mer komplicerat.</p>
+            
+            
+            <h2 class="pt3">Metod</h2>
+            <p>Så här ser min lösning ut:</p>
+            <ul>
+                <li>Videon applicerades med en video-tagg med attributen "autoplay", "loop", "muted" och hade en poster-bild som visas medan videon laddas. Jag använde source-taggen med src för att visa videon på sidan, med tillägget type="video/mp4"</li>
+                <li>Min main-tagg är en flex-box, men den fick inget position-attribut och är därför default (position: static). Detta val påverkar child-elementen.</li>
+                <li>Bakgrundsvideon och texten som ska ligga ovanpå videon är i en div-container (även den position: static). Inne i denna div-container är ytterligare en div-tagg, innehållandes de element som ska ligga ovanpå videon (position: absolute).</li>
+                <li>Själva bakgrundsvideon har position: absolute; men eftersom föräldern har position: static placerar sig videon i förhållande till viewport.</li>
+                <li>Jag använde mig av z-index för att se till att rätt element hamnar "överst".</li>
+                <li>Det innehåll som ligger nedanför videon är också inneslutna i en div-tagg. Jag använde padding-top: 110vh; för att få innehållet under viewporten, med lite marginal.</li>
+                <li>Footern har position: fixed; och tas därmed ut ur dokumentflödet och placeras alltid längst ner på sidan med hjälp av bottom: 0;</li>
+                <li>Pilen som försvinner vid scrollning fick jag till med hjälp av JavaScript. Jag la en eventlyssnare på window och lyssnade på scroll. Om någon scrollar på sidan ändras pilens style till display:none.</li>
+            </ul>
+        
+            <h2 class="pt3">Utvärdering</h2>
+            <p>Jag är väldigt nöjd med startsidan och videobakgrunden!</p>
+            <p>Även om det tog en bra stund och mycket funderande kring positioner fick jag till det som jag ville och jag tycker resultatet blev väldigt snyggt.</p>
+
+        
+        </div>
+
     </main>
 
 
