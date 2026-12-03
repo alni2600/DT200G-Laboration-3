@@ -34,9 +34,10 @@ main {
     flex-direction: column;
     /* gör att det är som "dras ut" för att fylla skärmen */
     flex: 1;
-    /* begränsar radlängden till max 65 tecken */
-    max-width: 65ch;
     margin: 0 auto;
+    /* begränsar radlängden till max 65 tecken */
+    width: min(65ch, 100%);
+    word-wrap: break-word;
 }
 
 footer {
@@ -77,9 +78,10 @@ ul {
     flex-direction: column;
     /* gör även div-en till att fylla ut containern */
     flex: 1;
-    top: 10%;
-    left: 10%;
-}
+    /* dynamic, ska funka bättre på mobiler */
+    height: 100dvh;
+    width: 100vw;
+    }
 
 .page-container-video {
     display: flex;
@@ -91,6 +93,7 @@ ul {
 .page-container-video h2 {
     align-self: start;
 }
+
 /* Bakgrundsvideon */
 #background-video{
     position: absolute;
@@ -98,8 +101,8 @@ ul {
     top: 0;
     z-index: 0;
 
-    width: 100%;
-    height: 100vh;
+    width: 100vw;
+    height: 100dvh;
 
     object-fit: cover;
     object-position: bottom;
@@ -146,8 +149,7 @@ header a {
 }
 
 .scroll-content {
-    padding-top: 110vh;
-
+    padding-top: 110dvh;
     padding-bottom: 5rem;
 }
 
@@ -221,4 +223,5 @@ header a {
     .over-video a {
         font-size: 3rem;
     }
+
 }
