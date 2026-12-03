@@ -88,6 +88,9 @@ ul {
     flex: 1;
 }
 
+.page-container-video h2 {
+    align-self: start;
+}
 /* Bakgrundsvideon */
 #background-video{
     position: absolute;
